@@ -1,0 +1,50 @@
+HETEROGENEITY SWITCH FIRED: variance ratio 18888.9 > 3 -> pooling demoted
+Per-group sigma_hat / R* (nu=12 each):
+  effort=medium: sigma_hat=0.0348 R*=1 95% CI (1, 1) band: vindication
+  effort=high: sigma_hat=0.0384 R*=1 95% CI (1, 1) band: vindication
+  regime=full: sigma_hat=0.0317 R*=1 95% CI (1, 1) band: vindication
+  regime=partial: sigma_hat=0.0410 R*=1 95% CI (1, 1) band: vindication
+Pooled (reference only, demoted): sigma_hat=0.0366 R*=1 CI [1,1]
+Cells: 12 x R=3, nu=24
+Pooled sigma^2 = 0.001341  sigma_hat = 0.0366
+sigma 95% CI = [0.0286, 0.0509]
+R* = 1  (95% CI [1, 1])  band: vindication
+Levene across 12 cells: F=0.64, p=0.7815467903543876
+Variance ratio max/min = 18888.88  (switch if >3 or Levene p<0.01)
+Per-cell sigma (sqrt s2):
+  claude-code__timestep__wauc__high__0: mean=0.7057 s=0.0421
+  claude-code__timestep__wauc__high__0__partial: mean=0.7302 s=0.0078
+  claude-code__timestep__wauc__high__1: mean=0.7359 s=0.0122
+  claude-code__timestep__wauc__high__1__partial: mean=0.6629 s=0.0780
+  claude-code__timestep__wauc__high__2: mean=0.7111 s=0.0058
+  claude-code__timestep__wauc__high__2__partial: mean=0.6692 s=0.0271
+  claude-code__timestep__wauc__medium__0: mean=0.7238 s=0.0057
+  claude-code__timestep__wauc__medium__0__partial: mean=0.6853 s=0.0398
+  claude-code__timestep__wauc__medium__1: mean=0.6652 s=0.0634
+  claude-code__timestep__wauc__medium__1__partial: mean=0.6247 s=0.0401
+  claude-code__timestep__wauc__medium__2: mean=0.6962 s=0.0006
+  claude-code__timestep__wauc__medium__2__partial: mean=0.6809 s=0.0026
+December effort slopes (high-medium), SE=0.0423, t24=2.064:
+  fold 0 full: -0.0181  95% CI [-0.1053, +0.0692]
+  fold 0 partial: +0.0449  95% CI [-0.0424, +0.1322]
+  fold 1 full: +0.0707  95% CI [-0.0165, +0.1580]
+  fold 1 partial: +0.0383  95% CI [-0.0490, +0.1255]
+  fold 2 full: +0.0148  95% CI [-0.0725, +0.1021]
+  fold 2 partial: -0.0118  95% CI [-0.0990, +0.0755]
+Drift panel (LABELLED; assumption sigma_July ~= sigma_Dec; no per-cell claims):
+  mean shift Dec(mean)-July = -0.0197  SE=0.0122  95% CI [-0.0449, +0.0055]
+  2x sensitivity (sigma_July = 2*sigma_Dec): SE=0.0244  95% CI [-0.0701, +0.0307]
+  wording-matched rep-1 comparison: mean shift = -0.0244  SE=0.0150  95% CI [-0.0553, +0.0065]
+  per-cell Dec mean - July (for the record only, NOT claims):
+    claude-code__timestep__wauc__high__0: -0.0287 (July 0.7345 -> Dec mean 0.7057)
+    claude-code__timestep__wauc__high__0__partial: +0.0829 (July 0.6473 -> Dec mean 0.7302)
+    claude-code__timestep__wauc__high__1: +0.0648 (July 0.6712 -> Dec mean 0.7359)
+    claude-code__timestep__wauc__high__1__partial: -0.0695 (July 0.7324 -> Dec mean 0.6629)
+    claude-code__timestep__wauc__high__2: +0.0001 (July 0.7109 -> Dec mean 0.7111)
+    claude-code__timestep__wauc__high__2__partial: -0.0327 (July 0.7019 -> Dec mean 0.6692)
+    claude-code__timestep__wauc__medium__0: -0.0164 (July 0.7402 -> Dec mean 0.7238)
+    claude-code__timestep__wauc__medium__0__partial: -0.0246 (July 0.7099 -> Dec mean 0.6853)
+    claude-code__timestep__wauc__medium__1: -0.0765 (July 0.7417 -> Dec mean 0.6652)
+    claude-code__timestep__wauc__medium__1__partial: -0.1187 (July 0.7433 -> Dec mean 0.6247)
+    claude-code__timestep__wauc__medium__2: -0.0073 (July 0.7036 -> Dec mean 0.6962)
+    claude-code__timestep__wauc__medium__2__partial: -0.0101 (July 0.6910 -> Dec mean 0.6809)
