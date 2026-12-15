@@ -33,7 +33,7 @@ ax.set_yticks([1, 2, 4, 10, 20, 40]); ax.set_yticklabels(["1", "2", "4", "10", "
 ax.set_xlabel("Target full width W of the 95% interval for the linear effort slope (raw wAUC)")
 ax.set_ylabel("Replicates per configuration, R*")
 ax.spines[["top", "right"]].set_visible(False)
-ax.legend(loc="lower left", frameon=False, fontsize=7.5)
+ax.legend(loc="center right", bbox_to_anchor=(0.99, 0.5), frameon=False, fontsize=7.5)
 fig.tight_layout()
 import os; fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig_rstar.png"))
 print(rs(sig, .032), rs(lo, .032), rs(hi, .032), rs(sig, .5))

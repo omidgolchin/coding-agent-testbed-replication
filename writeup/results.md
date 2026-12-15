@@ -2,7 +2,7 @@
 
 ## A December 2026 replication of the Claude Code t-wAUC stratum of He, Liu, Kuhlman and Deng (arXiv:2607.06413)
 
-Omid Golchin, December 2026. Code, run-level data and the preregistered plan: github.com/omidgolchin/coding-agent-testbed-replication (private; access on request).
+Omid Golchin, December 2026. Code, run-level data and the preregistered plan: github.com/omidgolchin/coding-agent-testbed-replication.
 
 ## 1. What was replicated
 
