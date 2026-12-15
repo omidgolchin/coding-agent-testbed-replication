@@ -1,6 +1,6 @@
 # EXPLORATORY — post-hoc, NOT preregistered
 
-Computed 2026-12-03 at Omid's question, from the same 36 December
+Computed 2026-12-03, after the preregistered analysis, from the same 36 December
 runs. **Nothing in this file belongs in the memo's preregistered
 claims.** It exists for (a) the possible post-delivery expansion /
 preprint version — where it must be labelled **exploratory, first

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this replication, please cite it as below, and cite He, Liu, Kuhlman and Deng for the original testbed."
+title: "Coding agent testbed: replication of one stratum"
+authors:
+  - family-names: Golchin
+    given-names: Omid
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/omidgolchin/coding-agent-testbed-replication"
+references:
+  - type: article
+    title: "Coding agent testbed (arXiv:2607.06413)"
+    authors:
+      - family-names: He
+      - family-names: Liu
+      - family-names: Kuhlman
+      - family-names: Deng
+    year: 2026
+    url: "https://arxiv.org/abs/2607.06413"

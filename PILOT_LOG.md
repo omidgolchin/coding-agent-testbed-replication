@@ -133,7 +133,7 @@ the watchdog reconciliation and to tmp/pilot_progress.log live.
   exit 0.
 - Key discriminator: setsid runners launched from short-lived
   watchdog worker sessions die ~1 min after launch (#10, #11);
-  setsid runners launched from Ember's long-lived tracked exec
+  setsid runners launched from a long-lived tracked exec
   session survive (pid 4040 lived until the 03:49Z VM reboot;
   pid 8096 alive 2:35+ and counting). So the remaining suspect is
   the runtime reaping the short-lived session's process tree —
@@ -154,7 +154,7 @@ the watchdog reconciliation and to tmp/pilot_progress.log live.
 - Watchdog relaunch #12 (pid 4213, setsid, 01:19 EST run) verified
   alive at launch, dead by 06:20Z — same ~1-min death as #10/#11.
   Confirms: watchdog-launched setsid runners do not survive;
-  only runners launched from Ember's tracked background session do.
+  only runners launched from a long-lived tracked background session do.
 - Manual relaunch pid 4346 (setsid, tracked session): alive 2:35+
   at 06:23Z, scored medium__1__partial__r3 via EVAL-ONLY
   (wauc 0.6003784735725372, cum $52.90325275), now on high__0__r3.
@@ -163,7 +163,7 @@ the watchdog reconciliation and to tmp/pilot_progress.log live.
 ## 2026-12-03 08:10Z — relaunch #13 died the same way; manual recovery #3
 - Watchdog relaunch #13 (pid 3748, setsid, 03:04 EST run) dead by
   08:07Z — same ~1-min death as #10/#11/#12. The watchdog's
-  relaunch path remains broken; only runners launched from Ember's
+  relaunch path remains broken; only runners launched from a long-lived
   tracked background session survive.
 - Manual relaunch pid 3996 (setsid, tracked session): alive 2:38+
   at 08:10Z, scored high__0__partial__r3 via EVAL-ONLY

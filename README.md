@@ -44,6 +44,12 @@ precision wanted:
   report it as preregistered, but it does not show that single runs
   were enough.
 
+![Runs needed per configuration against the target interval width](writeup/fig_rstar.png)
+
+*Runs per configuration needed for a given full width of the 95%
+interval on the effort slope, at the pooled run-to-run SD (band: 95%
+CI for that SD). Drawn by writeup/make_figure.py.*
+
 The variation is not even across configurations. Some give almost the
 same score on every run; in others the agent sometimes lands on a much
 worse model, and most of the variation comes from those. By the
@@ -136,3 +142,11 @@ The Codex stratum was not: GPT-5.5, the model behind it, could not be
 reached from the accounts I had (the ChatGPT account does not support
 it, and the API route was blocked), so those configurations could not
 be run again as published.
+
+## Licence and citation
+
+My own files (the analysis scripts, the logs and the write-up) are
+under the MIT licence in LICENSE. harness/ keeps the authors' MIT
+licence (harness/LICENSE). To cite this replication, see
+CITATION.cff, and cite He, Liu, Kuhlman and Deng (arXiv:2607.06413)
+for the testbed itself.
