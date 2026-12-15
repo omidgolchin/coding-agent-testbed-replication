@@ -1,25 +1,56 @@
-# Coding agent testbed: replication of one stratum
+# How many runs does an AI-agent benchmark need? A replication of one stratum of a coding-agent testbed
 
-This repository holds a replication of one stratum of the coding agent
-testbed in He, Liu, Kuhlman and Deng (arXiv:2607.06413). In that paper
-each configuration was run once, and the limitations section notes
-that replication at a larger scale was left to future work because of
-the cost, and that this may limit the stability of the uncertainty
-estimates.
+A replication of one stratum of:
 
-I ran the replications for the Claude Code stratum of the t-wAUC
-condition: two reasoning effort levels (medium and high), three
-discovery folds, and the two discovery regimes (full and partial),
-twelve configurations, three runs each, in December 2026. The runs
-used the authors' own code, with three small changes to how run names
-are read (described below).
+> He, Liu, Kuhlman & Deng, "An Experimental Design Approach to Evaluating
+> Agentic AI's Autonomous Model Discovery," 2026.
+> arXiv: [2607.06413](https://arxiv.org/abs/2607.06413)
 
-**Corrections, 4 December 2026.** A check of every number in this
-repository against the run-level data found errors in the analysis
-script and in the documents written from its output. They are listed
-in CORRECTIONS.md and recomputed by analysis_corrections.py. The
-preregistered files are left as they were. The summary below uses the
-corrected values.
+**In one line:** the paper ran each agent configuration once. Run three
+times, the same configuration's score varied more from run to run
+(pooled SD 0.037) than the 18 published scores of this stratum vary from
+each other (SD 0.027). To reach the precision of the paper's own
+estimates on these runs, a design needs about two runs per configuration
+(95% CI 2 to 4), a reading made after the fact and labelled as such.
+
+![Each configuration's three December runs next to its one published run](writeup/fig_runs.png)
+
+*Each row is one configuration: its three December runs (blue) and the
+single published run (orange). Drawn by writeup/make_runs_figure.py
+from the run-level files in this repository.*
+
+## The question, in plain terms
+
+In this testbed, an AI coding agent is handed data from a networked
+anagram game and asked to build a model that predicts players' next
+action. The score is the weighted AUC of that model on held-out data
+(higher is better). The paper varies the agent's reasoning effort, the
+data fold and whether the agent may explore all the training folds or
+only one, and runs each configuration once. An agent is not deterministic: run it again and it
+may build a different model. If that run-to-run variation is large, one
+run per configuration can make differences between configurations look
+more certain than they are. The paper's limitations section notes that
+replication at a larger scale was left to future work because of the
+cost, and that this may limit the stability of its uncertainty
+estimates. This repository measures that variation directly.
+
+## What was run
+
+- **Stratum:** Claude Code (claude-opus-4-7), Task 1, target metric
+  weighted AUC (t-wAUC).
+- **Configurations:** effort {medium, high} × fold {0, 1, 2} × discovery
+  regime {full, partial} = 12.
+- **Runs:** 3 per configuration, 36 scored runs, 2 to 3 December 2026.
+- **Code:** the authors' own harness at commit 15063eb, with three small
+  changes to how run names are read (see "The harness" below). No
+  scoring code was changed.
+- **Checks before any run:** the authors' unmodified code rebuilt
+  their published dataset on every shared column and reproduced one
+  published score digit for digit (WAVE0_REPORT.md).
+- **Plan:** the analysis plan was frozen on 2 December 2026, before the
+  pilot runs (PREREGISTRATION.md).
+- **Cost:** $125.63 for the whole project, including the checks
+  (COST_LEDGER.csv).
 
 ## Result
 
@@ -62,14 +93,24 @@ comparison survives a Bonferroni correction. The December scores are
 on average 0.020 below the July ones (95% CI -0.045 to +0.006), which
 is not evidence of drift.
 
-The write-up for this result is writeup/results.pdf. The full tables
-of the preregistered analysis are in RESULTS_APPENDIX.md, to be read
-with CORRECTIONS.md.
+The write-up for this result is
+[writeup/results.pdf](writeup/results.pdf). The full tables of the
+preregistered analysis are in RESULTS_APPENDIX.md, to be read with
+CORRECTIONS.md.
+
+## Corrections, 4 December 2026
+
+A check of every number in this repository against the run-level data
+found errors in the analysis script and in the documents written from
+its output. They are listed in CORRECTIONS.md and recomputed by
+analysis_corrections.py. The preregistered files are left as they were.
+Everything above uses the corrected values.
 
 ## What is here
 
-- writeup/: the results write-up (results.pdf, from results.md) and
-  the scripts that build its figure and PDF.
+- writeup/: the results write-up (results.pdf, from results.md), the
+  scripts that draw its two figures (make_runs_figure.py,
+  make_figure.py) and the script that builds the PDF.
 - CORRECTIONS.md and analysis_corrections.py: what the check of 4
   December found, and a script that recomputes every corrected value.
 - PREREGISTRATION.md: the analysis plan, written before the runs.
@@ -129,6 +170,12 @@ analysis_corrections.py reads the files in this repository directly
 (it needs numpy and scipy):
 
     python3 analysis_corrections.py
+
+The two figures are redrawn from the same files (they also need
+matplotlib):
+
+    python3 writeup/make_runs_figure.py
+    python3 writeup/make_figure.py
 
 analysis.py is kept as preregistered, including its hard-coded paths.
 To rerun it, point EXP at this repository's harness/experiment folder
