@@ -9,11 +9,15 @@ license: MIT
 repository-code: "https://github.com/omidgolchin/coding-agent-testbed-replication"
 references:
   - type: article
-    title: "Coding agent testbed (arXiv:2607.06413)"
+    title: "An Experimental Design Approach to Evaluating Agentic AI's Autonomous Model Discovery"
     authors:
       - family-names: He
+        given-names: Hao
       - family-names: Liu
+        given-names: Xueying
       - family-names: Kuhlman
+        given-names: Chris J.
       - family-names: Deng
+        given-names: Xinwei
     year: 2026
     url: "https://arxiv.org/abs/2607.06413"
