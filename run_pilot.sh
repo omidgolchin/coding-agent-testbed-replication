@@ -15,7 +15,7 @@ mkdir -p "$ROOT/tmp"
 
 source "$ROOT/venv/bin/activate"
 export PATH=$ROOT/tools/node_modules/.bin:$PATH
-export ANTHROPIC_API_KEY=$(python3 -c "import sys; sys.path.insert(0,'/opt/muse/skills/custom-connector-setup/bin'); from dynamic_credentials import dynamic_credential_entry; print(dynamic_credential_entry('custom.anthropic','access_token')['surrogate'])")
+: "${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in the environment before running}"
 cd "$EXP"
 
 log() { echo "$(date -u +%FT%TZ) $*" >> "$PROG"; }
